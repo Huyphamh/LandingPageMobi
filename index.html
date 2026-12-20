@@ -629,56 +629,37 @@
         }
       }
 
-      /* dải chữ chạy: 2 dải chéo chạy ngược chiều, tăng tốc + nghiêng theo tốc độ cuộn */
+      /* dải chữ chạy: 1 dải chữ lớn, chữ đi qua giữa thì sáng lên */
       .ticker {
         position: relative;
-        height: 150px;
-        overflow: hidden;
-        background: var(--paper);
-        margin-top: -1px;
-      }
-      .ticker .band {
-        position: absolute;
-        left: -6%;
-        width: 112%;
-        top: 50%;
         overflow: hidden;
         white-space: nowrap;
-        padding: 14px 0;
-        box-shadow: 0 14px 30px rgba(0, 40, 90, 0.22);
+        padding: 26px 0;
+        background:
+          radial-gradient(
+            60% 140% at 50% 50%,
+            rgba(42, 160, 255, 0.28),
+            transparent 70%
+          ),
+          var(--blue-d);
       }
-      .ticker .band.a {
-        z-index: 2;
-        margin-top: -36px;
-        transform: rotate(-2.6deg);
-        background: linear-gradient(90deg, var(--blue-d), var(--blue) 50%, var(--blue-d));
-        color: #fff;
-      }
-      .ticker .band.b {
-        z-index: 1;
-        margin-top: -22px;
-        transform: rotate(2.4deg);
-        background: var(--red);
-        color: #fff;
-        padding: 10px 0;
-      }
-      .ticker .band::before,
-      .ticker .band::after {
+      .ticker::before,
+      .ticker::after {
         content: "";
         position: absolute;
         top: 0;
         bottom: 0;
-        width: 12%;
-        z-index: 2;
+        width: 14%;
+        z-index: 1;
         pointer-events: none;
       }
-      .ticker .band.a::before {
+      .ticker::before {
         left: 0;
-        background: linear-gradient(90deg, var(--blue-d), transparent);
+        background: linear-gradient(90deg, var(--blue-d) 15%, transparent);
       }
-      .ticker .band.a::after {
+      .ticker::after {
         right: 0;
-        background: linear-gradient(270deg, var(--blue-d), transparent);
+        background: linear-gradient(270deg, var(--blue-d) 15%, transparent);
       }
       .ticker .track {
         display: inline-flex;
@@ -686,96 +667,34 @@
         will-change: transform;
       }
       .ticker span {
-        position: relative;
         display: inline-block;
-        font-size: 24px;
+        font-size: clamp(22px, 3.2vw, 34px);
         font-weight: 800;
-        letter-spacing: -0.2px;
-        padding: 0 22px;
-        cursor: default;
-        transition:
-          transform 0.35s var(--ease),
-          color 0.3s;
+        letter-spacing: -0.5px;
+        padding: 0 30px;
+        color: #fff;
+        opacity: var(--o, 0.3);
+        transform: scale(var(--s, 1));
+        transition: color 0.3s;
       }
-      .ticker .band.a span {
-        background: linear-gradient(
-          100deg,
-          #fff 0 40%,
-          #ffd25a 48%,
-          #fff 56% 100%
-        );
-        background-size: 250% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: tshine 3.6s linear infinite;
-      }
-      .ticker .band.a span:nth-of-type(even) {
-        background: none;
-        -webkit-text-fill-color: transparent;
-        -webkit-text-stroke: 1.3px rgba(255, 255, 255, 0.9);
-        animation: none;
-      }
-      .ticker .band.a span:hover {
-        transform: scale(1.15) translateY(-2px);
-        -webkit-text-fill-color: #ffd25a;
-        -webkit-text-stroke: 0;
-      }
-      .ticker .band.b span {
-        font-size: 15px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 0 18px;
-      }
-      @keyframes tshine {
-        from {
-          background-position: 120% 0;
-        }
-        to {
-          background-position: -120% 0;
-        }
+      .ticker span.hot {
+        color: #fff;
+        text-shadow: 0 0 22px rgba(120, 190, 255, 0.75);
       }
       .ticker i {
         flex: none;
-        display: inline-block;
-        width: 18px;
-        height: 18px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
         background: var(--red);
-        clip-path: polygon(
-          50% 0,
-          62% 38%,
-          100% 50%,
-          62% 62%,
-          50% 100%,
-          38% 62%,
-          0 50%,
-          38% 38%
-        );
-        animation: rot 4s linear infinite;
-      }
-      .ticker .band.b i {
-        width: 12px;
-        height: 12px;
-        background: #fff;
-        animation-direction: reverse;
+        box-shadow: 0 0 0 4px rgba(228, 32, 42, 0.25);
       }
       @media (max-width: 900px) {
         .ticker {
-          height: 118px;
+          padding: 18px 0;
         }
         .ticker span {
-          font-size: 19px;
-          padding: 0 16px;
-        }
-        .ticker .band.a {
-          margin-top: -30px;
-        }
-        .ticker .band.b {
-          margin-top: -16px;
-        }
-        .ticker .band.b span {
-          font-size: 12px;
+          padding: 0 20px;
         }
       }
 
@@ -1313,6 +1232,98 @@
       @media (max-width: 1000px) {
         .side {
           display: none;
+        }
+      }
+      /* điện thoại: thu gọn trình chiếu cho vừa một màn hình */
+      @media (max-width: 600px) {
+        .stage {
+          border-radius: 22px;
+          padding-bottom: 14px;
+        }
+        .top {
+          height: 186px !important;
+        }
+        .backdrop {
+          height: 160px !important;
+          width: 100% !important;
+        }
+        .plate-wrap {
+          width: 148px !important;
+          height: 148px !important;
+          left: calc(50% - 74px) !important;
+          top: 18px !important;
+        }
+        .navbig {
+          top: 92px !important;
+          width: 40px !important;
+          height: 40px !important;
+          margin-top: -20px !important;
+        }
+        .navbig::before {
+          inset: -4px;
+        }
+        .info {
+          padding: 0 18px;
+        }
+        .info .eb {
+          font-size: 11px;
+        }
+        .info h3 {
+          font-size: 26px;
+          margin: 2px 0 6px;
+        }
+        .info p {
+          font-size: 14.5px;
+          line-height: 1.5;
+          margin-bottom: 10px;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .pr {
+          gap: 2px 12px;
+          margin-bottom: 12px;
+          font-size: 13px;
+        }
+        .pr b {
+          font-size: 18px;
+        }
+        .pr span:last-child,
+        .tg,
+        .dockmeta,
+        .dock .arrow {
+          display: none;
+        }
+        .info .btn {
+          padding: 10px 22px;
+          font-size: 15px;
+        }
+        .dock {
+          padding: 14px 12px 0 !important;
+        }
+        .rail {
+          gap: 8px;
+          padding: 4px 2px;
+        }
+        .pcard {
+          flex-basis: 168px !important;
+          padding: 8px 10px;
+          gap: 8px;
+          border-radius: 14px;
+        }
+        .pcard .th {
+          width: 38px;
+          height: 38px;
+        }
+        .pcard b {
+          font-size: 13px;
+        }
+        .pcard small {
+          font-size: 11px;
+        }
+        .dots {
+          margin-top: 10px;
         }
       }
       @media (max-width: 900px) {
@@ -2848,8 +2859,7 @@
     </section>
 
     <div class="ticker" aria-hidden="true">
-      <div class="band b"><div class="track" id="track2"></div></div>
-      <div class="band a"><div class="track" id="track"></div></div>
+      <div class="track" id="track"></div>
     </div>
 
     <section class="sec" id="san-pham">
@@ -3410,7 +3420,7 @@
         })
         .join(" ");
 
-      // dải chữ chạy: 2 dải ngược chiều, cuộn trang thì tăng tốc, đổi chiều và nghiêng chữ
+      // dải chữ chạy: chạy đều, cuộn trang thì nhanh hơn chút; chữ càng gần giữa càng sáng
       (function () {
         var words = [
             "Chữ ký số",
@@ -3418,61 +3428,45 @@
             "Loa thần tài",
             "SIM số đẹp",
           ],
-          tags = [
-            "Tư vấn miễn phí",
-            "Hỗ trợ tận nơi",
-            "Đăng ký nhanh",
-            "Đúng quy định",
-            "MobiFone Đà Nẵng",
-          ];
-        function build(list, n) {
-          var t = "";
-          for (var k = 0; k < n; k++)
-            list.forEach(function (w) {
-              t += "<span>" + w + "</span><i></i>";
-            });
-          return t;
-        }
-        var bands = [
-          { el: $("#track"), dir: -1, base: 0.9, x: 0 },
-          { el: $("#track2"), dir: 1, base: 0.6, x: 0 },
-        ];
-        bands[0].el.innerHTML = build(words, 8);
-        bands[1].el.innerHTML = build(tags, 8);
-        var tk = $(".ticker"),
-          lastY = scrollY,
+          t = "";
+        for (var k = 0; k < 8; k++)
+          words.forEach(function (w) {
+            t += "<span>" + w + "</span><i></i>";
+          });
+        var tr = $("#track"),
+          tk = $(".ticker");
+        tr.innerHTML = t;
+        var sp = $$("span", tr),
+          x = 0,
           vel = 0,
-          flip = 1,
-          hover = false,
+          lastY = scrollY,
           vis = true;
-        tk.addEventListener("mouseenter", function () {
-          hover = true;
-        });
-        tk.addEventListener("mouseleave", function () {
-          hover = false;
-        });
         if ("IntersectionObserver" in window)
           new IntersectionObserver(function (es) {
             vis = es[0].isIntersecting;
           }).observe(tk);
         function frame() {
-          var y = scrollY,
-            dy = y - lastY;
+          var y = scrollY;
+          vel += (Math.min(30, Math.abs(y - lastY)) - vel) * 0.1;
           lastY = y;
-          if (dy) flip = dy > 0 ? 1 : -1;
-          vel += (Math.min(40, Math.abs(dy)) - vel) * 0.12;
           if (vis) {
-            var slow = hover ? 0.15 : 1;
-            bands.forEach(function (b) {
-              var half = b.el.scrollWidth / 2;
-              if (!half) return;
-              b.x += b.dir * flip * (b.base + vel * 0.35) * slow;
-              if (b.x <= -half) b.x += half;
-              if (b.x > 0) b.x -= half;
-              var sk = Math.max(-12, Math.min(12, vel * 0.5)) * b.dir * flip;
-              b.el.style.transform =
-                "translate3d(" + b.x + "px,0,0) skewX(" + sk + "deg)";
-            });
+            var half = tr.scrollWidth / 2;
+            if (half) {
+              x -= 0.7 + vel * 0.25;
+              if (x <= -half) x += half;
+              tr.style.transform = "translate3d(" + x + "px,0,0)";
+              var mid = innerWidth / 2,
+                reach = Math.max(260, innerWidth * 0.32);
+              sp.forEach(function (el) {
+                var r = el.getBoundingClientRect();
+                if (r.right < -50 || r.left > innerWidth + 50) return;
+                var d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / reach),
+                  f = 1 - d * d;
+                el.style.setProperty("--o", (0.28 + 0.72 * f).toFixed(3));
+                el.style.setProperty("--s", (1 + 0.08 * f).toFixed(3));
+                el.classList.toggle("hot", f > 0.75);
+              });
+            }
           }
           requestAnimationFrame(frame);
         }
