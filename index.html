@@ -629,43 +629,159 @@
         }
       }
 
-      /* dải chữ chạy */
+      /* dải chữ chạy: 2 dải chéo chạy ngược chiều, tăng tốc + nghiêng theo tốc độ cuộn */
       .ticker {
-        background: var(--blue-d);
-        color: #fff;
+        position: relative;
+        height: 150px;
+        overflow: hidden;
+        background: var(--paper);
+        margin-top: -1px;
+      }
+      .ticker .band {
+        position: absolute;
+        left: -6%;
+        width: 112%;
+        top: 50%;
         overflow: hidden;
         white-space: nowrap;
-        padding: 16px 0;
+        padding: 14px 0;
+        box-shadow: 0 14px 30px rgba(0, 40, 90, 0.22);
+      }
+      .ticker .band.a {
+        z-index: 2;
+        margin-top: -36px;
+        transform: rotate(-2.6deg);
+        background: linear-gradient(90deg, var(--blue-d), var(--blue) 50%, var(--blue-d));
+        color: #fff;
+      }
+      .ticker .band.b {
+        z-index: 1;
+        margin-top: -22px;
+        transform: rotate(2.4deg);
+        background: var(--red);
+        color: #fff;
+        padding: 10px 0;
+      }
+      .ticker .band::before,
+      .ticker .band::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 12%;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .ticker .band.a::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--blue-d), transparent);
+      }
+      .ticker .band.a::after {
+        right: 0;
+        background: linear-gradient(270deg, var(--blue-d), transparent);
       }
       .ticker .track {
         display: inline-flex;
-        animation: tick 28s linear infinite;
-      }
-      .ticker:hover .track {
-        animation-play-state: paused;
+        align-items: center;
+        will-change: transform;
       }
       .ticker span {
-        font-size: 20px;
+        position: relative;
+        display: inline-block;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.2px;
+        padding: 0 22px;
+        cursor: default;
+        transition:
+          transform 0.35s var(--ease),
+          color 0.3s;
+      }
+      .ticker .band.a span {
+        background: linear-gradient(
+          100deg,
+          #fff 0 40%,
+          #ffd25a 48%,
+          #fff 56% 100%
+        );
+        background-size: 250% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: tshine 3.6s linear infinite;
+      }
+      .ticker .band.a span:nth-of-type(even) {
+        background: none;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 1.3px rgba(255, 255, 255, 0.9);
+        animation: none;
+      }
+      .ticker .band.a span:hover {
+        transform: scale(1.15) translateY(-2px);
+        -webkit-text-fill-color: #ffd25a;
+        -webkit-text-stroke: 0;
+      }
+      .ticker .band.b span {
+        font-size: 15px;
         font-weight: 700;
-        padding: 0 26px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0 18px;
+      }
+      @keyframes tshine {
+        from {
+          background-position: 120% 0;
+        }
+        to {
+          background-position: -120% 0;
+        }
       }
       .ticker i {
+        flex: none;
         display: inline-block;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
+        width: 18px;
+        height: 18px;
         background: var(--red);
-        margin: 0 0 1px 20px;
+        clip-path: polygon(
+          50% 0,
+          62% 38%,
+          100% 50%,
+          62% 62%,
+          50% 100%,
+          38% 62%,
+          0 50%,
+          38% 38%
+        );
+        animation: rot 4s linear infinite;
       }
-      @keyframes tick {
-        to {
-          transform: translateX(-50%);
+      .ticker .band.b i {
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        animation-direction: reverse;
+      }
+      @media (max-width: 900px) {
+        .ticker {
+          height: 118px;
+        }
+        .ticker span {
+          font-size: 19px;
+          padding: 0 16px;
+        }
+        .ticker .band.a {
+          margin-top: -30px;
+        }
+        .ticker .band.b {
+          margin-top: -16px;
+        }
+        .ticker .band.b span {
+          font-size: 12px;
         }
       }
 
       /* nội dung chung */
       .sec {
-        padding: 84px 0;
+        padding: 56px 0;
       }
       .sec h2 {
         font-size: clamp(27px, 3.8vw, 40px);
@@ -675,7 +791,7 @@
       }
       .lead {
         color: var(--mute);
-        margin: 0 0 40px;
+        margin: 0 0 28px;
         max-width: 36em;
       }
       .cards {
@@ -1091,6 +1207,109 @@
         width: 26px;
         background: var(--red);
       }
+      /* nút chuyển slide lớn hai bên */
+      .navbig {
+        position: absolute;
+        top: 440px;
+        z-index: 5;
+        width: 62px;
+        height: 62px;
+        margin-top: -31px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 26px rgba(0, 60, 120, 0.14);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s,
+          transform 0.35s var(--ease);
+      }
+      .navbig.l {
+        left: 26px;
+      }
+      .navbig.r {
+        right: 26px;
+      }
+      .navbig::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 2px solid rgba(0, 87, 168, 0.35);
+        animation: ring 2.4s ease-out infinite;
+        pointer-events: none;
+      }
+      .navbig.r::before {
+        animation-delay: 1.2s;
+      }
+      @keyframes ring {
+        0% {
+          transform: scale(0.85);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(1.35);
+          opacity: 0;
+        }
+      }
+      .navbig svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--blue-d);
+        fill: none;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition:
+          stroke 0.3s,
+          transform 0.35s var(--ease);
+      }
+      .navbig:hover {
+        background: var(--red);
+        border-color: var(--red);
+        box-shadow: 0 14px 34px rgba(228, 32, 42, 0.4);
+        transform: scale(1.1);
+      }
+      .navbig:hover svg {
+        stroke: #fff;
+      }
+      .navbig.l:hover svg {
+        transform: translateX(-3px);
+      }
+      .navbig.r:hover svg {
+        transform: translateX(3px);
+      }
+      .navbig:active {
+        transform: scale(0.94);
+      }
+      /* vòng sáng lan ra khi đổi slide */
+      .plate-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.8);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .plate-wrap.pop::after {
+        animation: pop 0.9s var(--ease);
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.9);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.45);
+          opacity: 0;
+        }
+      }
       @media (max-width: 1000px) {
         .side {
           display: none;
@@ -1112,6 +1331,22 @@
         }
         .dock {
           padding: 0 10px;
+        }
+        .navbig {
+          top: 145px;
+          width: 44px;
+          height: 44px;
+          margin-top: -22px;
+        }
+        .navbig.l {
+          left: 10px;
+        }
+        .navbig.r {
+          right: 10px;
+        }
+        .navbig svg {
+          width: 20px;
+          height: 20px;
         }
         .arrow {
           width: 34px;
@@ -2415,7 +2650,7 @@
           font-size: 15px;
         }
         .sec {
-          padding: 64px 0;
+          padding: 42px 0;
         }
       }
       /* Chế độ "Giảm chuyển động" của điện thoại: vẫn giữ các hiệu ứng chính, chỉ tắt nền đổi màu và cuộn mượt */
@@ -2449,8 +2684,8 @@
             <li>
               <a class="lnk" style="--k: 2" href="#vi-sao">Vì sao chọn</a>
             </li>
-            <li><a class="lnk" style="--k: 3" href="#hoi-dap">Hỏi đáp</a></li>
-            <li><a class="lnk" style="--k: 4" href="#lien-he">Liên hệ</a></li>
+            <li><a class="lnk" style="--k: 3" href="#lien-he">Liên hệ</a></li>
+            <li><a class="lnk" style="--k: 4" href="#hoi-dap">Hỏi đáp</a></li>
             <li><a class="btn sm" href="#lien-he">Nhận tư vấn</a></li>
           </ul>
         </nav>
@@ -2613,7 +2848,8 @@
     </section>
 
     <div class="ticker" aria-hidden="true">
-      <div class="track" id="track"></div>
+      <div class="band b"><div class="track" id="track2"></div></div>
+      <div class="band a"><div class="track" id="track"></div></div>
     </div>
 
     <section class="sec" id="san-pham">
@@ -2643,6 +2879,22 @@
             </div>
             <div class="plate-wrap"><div class="plate" id="plate"></div></div>
           </div>
+          <button
+            class="navbig l"
+            id="prevBig"
+            type="button"
+            aria-label="Slide trước"
+          >
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button
+            class="navbig r"
+            id="nextBig"
+            type="button"
+            aria-label="Slide tiếp theo"
+          >
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
           <div class="info" id="info" aria-live="polite"></div>
           <div class="dockmeta">
             <span>Bạn đang quan tâm sản phẩm nào?</span><span id="count"></span>
@@ -2671,7 +2923,7 @@
       </div>
     </section>
 
-    <section class="sec" id="quy-trinh" style="padding-top: 20px">
+    <section class="sec" id="quy-trinh" style="padding-top: 8px">
       <div class="wrap">
         <h2 class="rv ru">Đăng ký chỉ qua 4 bước</h2>
         <p class="lead rv ru" style="--d: 0.1s">
@@ -2719,77 +2971,6 @@
           <div class="rv rr" style="--d: 0.24s">
             <h3><span class="dot"></span>Hỗ trợ nhanh chóng</h3>
             <p>Đội ngũ ở Đà Nẵng, gặp lỗi hay cần gia hạn là có người xử lý.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec faq" id="hoi-dap">
-      <div class="wrap">
-        <h2 class="rv ru">Câu hỏi thường gặp</h2>
-        <p class="lead rv ru" style="--d: 0.1s">
-          Những thắc mắc khách hàng hay hỏi về chữ ký số, hóa đơn điện tử và các dịch vụ của MobiFone.
-        </p>
-        <div class="faq-list" id="faqList">
-          <div class="qa rv ru" style="--d: 0.00s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans0" id="q0">
-                <span>Chữ ký số MobiFone CA dùng để làm gì?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans0" role="region" aria-labelledby="q0">
-              <div><p>Chữ ký số dùng để ký tờ khai thuế điện tử, bảo hiểm xã hội, hải quan, hóa đơn điện tử và hợp đồng điện tử. MobiFone CA có các dạng USB token, SIM PKI và ký từ xa, phù hợp cho doanh nghiệp, hộ kinh doanh và cá nhân.</p></div>
-            </div>
-          </div>
-          <div class="qa rv ru" style="--d: 0.06s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans1" id="q1">
-                <span>Đăng ký chữ ký số cần chuẩn bị giấy tờ gì?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans1" role="region" aria-labelledby="q1">
-              <div><p>Thông thường gồm giấy chứng nhận đăng ký doanh nghiệp hoặc hộ kinh doanh và căn cước công dân của người đại diện. Khi bạn để lại thông tin, nhân viên MobiFone sẽ gửi danh sách giấy tờ cụ thể cho trường hợp của bạn.</p></div>
-            </div>
-          </div>
-          <div class="qa rv ru" style="--d: 0.12s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans2" id="q2">
-                <span>Hộ kinh doanh có cần dùng hóa đơn điện tử không?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans2" role="region" aria-labelledby="q2">
-              <div><p>Việc sử dụng hóa đơn điện tử phụ thuộc vào cách nộp thuế và quy định hiện hành áp dụng cho từng hộ. Hãy liên hệ để được kiểm tra trường hợp của bạn và chọn gói hóa đơn điện tử phù hợp.</p></div>
-            </div>
-          </div>
-          <div class="qa rv ru" style="--d: 0.18s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans3" id="q3">
-                <span>Loa thần tài hoạt động như thế nào?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans3" role="region" aria-labelledby="q3">
-              <div><p>Loa thần tài đọc to số tiền mỗi khi khách chuyển khoản vào tài khoản của cửa hàng, giúp chủ quán và nhân viên xác nhận tiền về ngay mà không cần mở điện thoại.</p></div>
-            </div>
-          </div>
-          <div class="qa rv ru" style="--d: 0.24s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans4" id="q4">
-                <span>Tôi ở tỉnh khác ngoài Đà Nẵng có đăng ký được không?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans4" role="region" aria-labelledby="q4">
-              <div><p>Có. Chúng tôi tư vấn qua điện thoại và Zalo cho khách hàng trên toàn quốc. Bạn chỉ cần để lại số điện thoại và tỉnh/thành phố, nhân viên sẽ liên hệ hướng dẫn.</p></div>
-            </div>
-          </div>
-          <div class="qa rv ru" style="--d: 0.30s">
-            <h3>
-              <button type="button" aria-expanded="false" aria-controls="ans5" id="q5">
-                <span>Chi phí đăng ký là bao nhiêu?</span><span class="pm" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="ans" id="ans5" role="region" aria-labelledby="q5">
-              <div><p>Chi phí tùy theo sản phẩm, gói và thời hạn sử dụng. Bạn để lại thông tin hoặc gọi 0935 643 555 để nhận báo giá chi tiết, việc tư vấn hoàn toàn miễn phí.</p></div>
-            </div>
           </div>
         </div>
       </div>
@@ -3101,6 +3282,77 @@
       </div>
     </section>
 
+    <section class="sec faq" id="hoi-dap">
+      <div class="wrap">
+        <h2 class="rv ru">Câu hỏi thường gặp</h2>
+        <p class="lead rv ru" style="--d: 0.1s">
+          Những thắc mắc khách hàng hay hỏi về chữ ký số, hóa đơn điện tử và các dịch vụ của MobiFone.
+        </p>
+        <div class="faq-list" id="faqList">
+          <div class="qa rv ru" style="--d: 0.00s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans0" id="q0">
+                <span>Chữ ký số MobiFone CA dùng để làm gì?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans0" role="region" aria-labelledby="q0">
+              <div><p>Chữ ký số dùng để ký tờ khai thuế điện tử, bảo hiểm xã hội, hải quan, hóa đơn điện tử và hợp đồng điện tử. MobiFone CA có các dạng USB token, SIM PKI và ký từ xa, phù hợp cho doanh nghiệp, hộ kinh doanh và cá nhân.</p></div>
+            </div>
+          </div>
+          <div class="qa rv ru" style="--d: 0.06s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans1" id="q1">
+                <span>Đăng ký chữ ký số cần chuẩn bị giấy tờ gì?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans1" role="region" aria-labelledby="q1">
+              <div><p>Thông thường gồm giấy chứng nhận đăng ký doanh nghiệp hoặc hộ kinh doanh và căn cước công dân của người đại diện. Khi bạn để lại thông tin, nhân viên MobiFone sẽ gửi danh sách giấy tờ cụ thể cho trường hợp của bạn.</p></div>
+            </div>
+          </div>
+          <div class="qa rv ru" style="--d: 0.12s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans2" id="q2">
+                <span>Hộ kinh doanh có cần dùng hóa đơn điện tử không?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans2" role="region" aria-labelledby="q2">
+              <div><p>Việc sử dụng hóa đơn điện tử phụ thuộc vào cách nộp thuế và quy định hiện hành áp dụng cho từng hộ. Hãy liên hệ để được kiểm tra trường hợp của bạn và chọn gói hóa đơn điện tử phù hợp.</p></div>
+            </div>
+          </div>
+          <div class="qa rv ru" style="--d: 0.18s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans3" id="q3">
+                <span>Loa thần tài hoạt động như thế nào?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans3" role="region" aria-labelledby="q3">
+              <div><p>Loa thần tài đọc to số tiền mỗi khi khách chuyển khoản vào tài khoản của cửa hàng, giúp chủ quán và nhân viên xác nhận tiền về ngay mà không cần mở điện thoại.</p></div>
+            </div>
+          </div>
+          <div class="qa rv ru" style="--d: 0.24s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans4" id="q4">
+                <span>Tôi ở tỉnh khác ngoài Đà Nẵng có đăng ký được không?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans4" role="region" aria-labelledby="q4">
+              <div><p>Có. Chúng tôi tư vấn qua điện thoại và Zalo cho khách hàng trên toàn quốc. Bạn chỉ cần để lại số điện thoại và tỉnh/thành phố, nhân viên sẽ liên hệ hướng dẫn.</p></div>
+            </div>
+          </div>
+          <div class="qa rv ru" style="--d: 0.30s">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls="ans5" id="q5">
+                <span>Chi phí đăng ký là bao nhiêu?</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="ans" id="ans5" role="region" aria-labelledby="q5">
+              <div><p>Chi phí tùy theo sản phẩm, gói và thời hạn sử dụng. Bạn để lại thông tin hoặc gọi 0935 643 555 để nhận báo giá chi tiết, việc tư vấn hoàn toàn miễn phí.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div class="wrap">
         © <span id="y"></span> MobiFone Đà Nẵng · Địa chỉ: 586 Nguyễn Hữu Thọ ·
@@ -3158,19 +3410,74 @@
         })
         .join(" ");
 
-      // dải chữ chạy
-      var words = [
-          "Chữ ký số",
-          "Hóa đơn điện tử",
-          "Loa thần tài",
-          "SIM số đẹp",
-        ],
-        t = "";
-      for (var k = 0; k < 8; k++)
-        words.forEach(function (w) {
-          t += "<span>" + w + "</span><i></i>";
+      // dải chữ chạy: 2 dải ngược chiều, cuộn trang thì tăng tốc, đổi chiều và nghiêng chữ
+      (function () {
+        var words = [
+            "Chữ ký số",
+            "Hóa đơn điện tử",
+            "Loa thần tài",
+            "SIM số đẹp",
+          ],
+          tags = [
+            "Tư vấn miễn phí",
+            "Hỗ trợ tận nơi",
+            "Đăng ký nhanh",
+            "Đúng quy định",
+            "MobiFone Đà Nẵng",
+          ];
+        function build(list, n) {
+          var t = "";
+          for (var k = 0; k < n; k++)
+            list.forEach(function (w) {
+              t += "<span>" + w + "</span><i></i>";
+            });
+          return t;
+        }
+        var bands = [
+          { el: $("#track"), dir: -1, base: 0.9, x: 0 },
+          { el: $("#track2"), dir: 1, base: 0.6, x: 0 },
+        ];
+        bands[0].el.innerHTML = build(words, 8);
+        bands[1].el.innerHTML = build(tags, 8);
+        var tk = $(".ticker"),
+          lastY = scrollY,
+          vel = 0,
+          flip = 1,
+          hover = false,
+          vis = true;
+        tk.addEventListener("mouseenter", function () {
+          hover = true;
         });
-      $("#track").innerHTML = t;
+        tk.addEventListener("mouseleave", function () {
+          hover = false;
+        });
+        if ("IntersectionObserver" in window)
+          new IntersectionObserver(function (es) {
+            vis = es[0].isIntersecting;
+          }).observe(tk);
+        function frame() {
+          var y = scrollY,
+            dy = y - lastY;
+          lastY = y;
+          if (dy) flip = dy > 0 ? 1 : -1;
+          vel += (Math.min(40, Math.abs(dy)) - vel) * 0.12;
+          if (vis) {
+            var slow = hover ? 0.15 : 1;
+            bands.forEach(function (b) {
+              var half = b.el.scrollWidth / 2;
+              if (!half) return;
+              b.x += b.dir * flip * (b.base + vel * 0.35) * slow;
+              if (b.x <= -half) b.x += half;
+              if (b.x > 0) b.x -= half;
+              var sk = Math.max(-12, Math.min(12, vel * 0.5)) * b.dir * flip;
+              b.el.style.transform =
+                "translate3d(" + b.x + "px,0,0) skewX(" + sk + "deg)";
+            });
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
 
       // menu mobile
       var body = document.body,
@@ -3444,6 +3751,10 @@
             void plate.offsetWidth;
             plate.style.transition = "";
             plate.className = "plate";
+            var pw = plate.parentNode;
+            pw.classList.remove("pop");
+            void pw.offsetWidth;
+            pw.classList.add("pop");
             info.classList.remove("leave");
             info.classList.add("enter");
             setTimeout(function () {
@@ -3460,13 +3771,17 @@
             go(+b.dataset.i);
           }
         });
-        $("#prev").addEventListener("click", function () {
-          touched = true;
-          go(cur - 1, -1);
+        ["#prev", "#prevBig"].forEach(function (id) {
+          $(id).addEventListener("click", function () {
+            touched = true;
+            go(cur - 1, -1);
+          });
         });
-        $("#next").addEventListener("click", function () {
-          touched = true;
-          go(cur + 1, 1);
+        ["#next", "#nextBig"].forEach(function (id) {
+          $(id).addEventListener("click", function () {
+            touched = true;
+            go(cur + 1, 1);
+          });
         });
         info.addEventListener("click", function (e) {
           var a = e.target.closest("[data-pick]");
